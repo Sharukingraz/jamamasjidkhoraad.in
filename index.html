@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jama Masjid Khorad — Under Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-950:#0a2e2e;
+    --teal-900:#0f3d3e;
+    --teal-800:#154f4f;
+    --gold-500:#c9a227;
+    --gold-300:#e0c675;
+    --cream:#f6f1e4;
+    --cream-dim:#eee6d2;
+    --ink:#0a2e2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--teal-950);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* Ambient geometric field */
+  .field{
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(201,162,39,0.10) 0%, transparent 60%);
+    z-index:0;
+  }
+
+  .star-pattern{
+    position:fixed;
+    inset:-10%;
+    width:120%;
+    height:120%;
+    opacity:0.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='1'%3E%3Cpath d='M60 10 L74 46 L110 46 L81 68 L92 104 L60 82 L28 104 L39 68 L10 46 L46 46 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:180px 180px;
+    animation: drift 90s linear infinite;
+    z-index:0;
+  }
+  @keyframes drift{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    max-width:560px;
+    width:92%;
+    text-align:center;
+    padding:64px 40px 52px;
+  }
+
+  .crescent{
+    width:56px;
+    height:56px;
+    margin:0 auto 28px;
+    position:relative;
+  }
+  .crescent svg{ width:100%; height:100%; }
+
+  .arabic{
+    font-family:'Amiri', serif;
+    font-size:2.6rem;
+    color:var(--gold-300);
+    line-height:1.4;
+    margin-bottom:10px;
+    direction:rtl;
+  }
+
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:2.1rem;
+    letter-spacing:0.02em;
+    color:var(--cream);
+    margin-bottom:6px;
+  }
+
+  .locale{
+    font-size:0.78rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:rgba(246,241,228,0.55);
+    margin-bottom:34px;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:0 auto 34px;
+    width:220px;
+  }
+  .divider .line{
+    height:1px;
+    flex:1;
+    background:linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  }
+  .divider .dot{
+    width:6px;
+    height:6px;
+    background:var(--gold-500);
+    transform:rotate(45deg);
+  }
+
+  .status{
+    display:inline-block;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--teal-950);
+    background:var(--gold-300);
+    padding:7px 18px;
+    border-radius:2px;
+    margin-bottom:24px;
+    font-weight:500;
+  }
+
+  p.message{
+    font-size:1.02rem;
+    line-height:1.75;
+    color:rgba(246,241,228,0.82);
+    max-width:420px;
+    margin:0 auto 34px;
+  }
+
+  .prayer-note{
+    font-size:0.85rem;
+    color:rgba(246,241,228,0.6);
+    line-height:1.7;
+    margin-bottom:38px;
+  }
+  .prayer-note strong{
+    color:var(--gold-300);
+    font-weight:500;
+  }
+
+  .stay-connected{
+    font-size:0.72rem;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--gold-300);
+    margin-bottom:12px;
+  }
+
+  .contact{
+    font-size:0.85rem;
+    color:rgba(246,241,228,0.55);
+    margin-bottom:8px;
+  }
+  .contact a{
+    color:var(--gold-300);
+    text-decoration:none;
+    border-bottom:1px solid rgba(201,162,39,0.4);
+    transition:border-color 0.2s ease;
+  }
+  .contact a:hover{
+    border-color:var(--gold-300);
+  }
+  .help-desk{
+    margin-top:2px;
+    margin-bottom:0;
+  }
+
+  .footprint{
+    position:absolute;
+    bottom:-40px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:0.68rem;
+    letter-spacing:0.15em;
+    color:rgba(246,241,228,0.3);
+    white-space:nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .star-pattern{ animation:none; }
+  }
+
+  @media (max-width:480px){
+    .card{ padding:48px 22px 40px; }
+    .arabic{ font-size:2.1rem; }
+    h1{ font-size:1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="field"></div>
+  <div class="star-pattern"></div>
+
+  <main class="card">
+    <div class="crescent">
+      <svg viewBox="0 0 56 56" fill="none">
+        <path d="M32 8C22 8 14 16 14 27C14 38 22 46 32 46C25.5 41.5 21 34.7 21 27C21 19.3 25.5 12.5 32 8Z" fill="#e0c675"/>
+        <circle cx="40" cy="16" r="1.6" fill="#e0c675"/>
+      </svg>
+    </div>
+
+    <div class="arabic">الجامع الكبير خوراد</div>
+    <h1>Jama Masjid Khorad</h1>
+    <div class="locale">Under Maintenance</div>
+
+    <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+
+    <span class="status">Site temporarily offline</span>
+
+    <p class="message">
+      We're making improvements to serve our community better. The site will be back shortly — thank you for your patience.
+    </p>
+
+    <p class="prayer-note">
+      For prayer times and announcements in the meantime, please check the noticeboard at the masjid or contact us directly.
+    </p>
+
+    <div class="stay-connected">Stay Connected</div>
+    <div class="contact">
+      <a href="https://chat.whatsapp.com/F08eefsw6AiLrsnUPSwpam?s=cl&amp;p=a&amp;ilr=4" target="_blank" rel="noopener">Join our WhatsApp group</a>
+    </div>
+    <div class="contact help-desk">
+      Help desk: <a href="mailto:jamamasjidkhorad@gmail.com">jamamasjidkhorad@gmail.com</a>
+    </div>
+  </main>
+
+</body>
+</html>
